@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Artifex - Your On-Demand Video Creator</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+        :root {
+            --primary-color: #A0522D; /* Sienna/Brown */
+            --secondary-color: #007BFF; /* Blue accents */
+            --dark-color: #1a1a1a;
+            --light-color: #FFFFFF;
+            --gray-color: #F8F8F8;
+            --text-color: #333;
+            --accent-color: #FFD700; /* Gold for highlights */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        .container {
+            max-width: 1200px; /* Slightly wider for better layout */
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--light-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--light-color);
+        }
+        
+        .btn-primary:hover {
+            background: #804224;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(160,82,45,0.3);
+        }
+
+        .btn-secondary {
+            background: var(--gray-color);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: var(--light-color);
+            box-shadow: 0 4px 10px rgba(160,82,45,0.3);
+        }
+
+        /* Hero Section with Enhanced Background and Graphics */
+        .hero {
+            position: relative;
+            padding: 120px 0;
+            text-align: center;
+            overflow: hidden;
+            min-height: 70vh;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: var(--light-color);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1550291652-6ea9114a47b1?auto=format&fit=crop&q=80&w=2070') no-repeat center/cover;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .hero video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+            object-fit: cover;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Styling with Graphics */
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-light {
+            background: var(--gray-color) url('https://images.unsplash.com/photo-1528459108491-379309b847c6?auto=format&fit=crop&q=80&w=2070') no-repeat center/cover;
+            background-blend-mode: overlay;
+            background-color: rgba(248,248,248,0.8);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 1rem auto 0;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* How It Works with Font Awesome Icons */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .step {
+            padding: 2.5rem;
+            background: var(--light-color);
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .step-icon {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        
+        .step h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .demo-video {
+            margin-top: 4rem;
+            text-align: center;
+            background: rgba(255,255,255,0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .demo-video video {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Dual-Audience Section with Enhanced Cards */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .audience-card {
+            background: linear-gradient(to bottom right, var(--light-color), var(--gray-color));
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .audience-card h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .audience-card h3 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .features-list li::before {
+            content: '\f058'; /* Font Awesome check circle */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        /* Gallery Section with Carousel-like Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '\f06e'; /* Font Awesome eye icon */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--light-color);
+            font-size: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item:hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 1;
+        }
+
+        /* Waitlist Section with Dark Overlay */
+        #waitlist {
+            background: var(--dark-color) url('https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&q=80&w=2070') no-repeat center/cover;
+            background-blend-mode: multiply;
+            color: var(--light-color);
+            text-align: center;
+            position: relative;
+        }
+
+        #waitlist::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: -1;
+        }
+
+        #waitlist .section-title, #waitlist .section-subtitle {
+            color: var(--light-color);
+        }
+
+        .waitlist-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .user-type-selector {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .user-type-selector label {
+            display: block;
+            padding: 12px 24px;
+            border: 1px solid #777;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--light-color);
+        }
+
+        .user-type-selector input[type="radio"] {
+            display: none;
+        }
+
+        .user-type-selector input[type="radio"]:checked + label {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .email-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .email-group input[type="email"] {
+            flex-grow: 1;
+            padding: 15px;
+            border-radius: 50px;
+            border: 1px solid #777;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.1);
+            color: var(--light-color);
+        }
+        
+        .email-group input[type="email"]::placeholder {
+            color: #ccc;
+        }
+
+        .email-group input[type="email"]:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        /* Contact Section */
+        #contact {
+            text-align: center;
+            background: linear-gradient(to bottom, var(--gray-color), var(--light-color));
+        }
+        
+        .contact-info {
+            font-size: 1.2rem;
+            color: #555;
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            background: var(--dark-color);
+            color: var(--light-color);
+        }
+        
+        footer p {
+            font-size: 1rem;
+        }
+
+        /* Hamburger Menu for Mobile */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 4px;
+            background: var(--primary-color);
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        #nav-toggle {
+            display: none;
+        }
+
+        #nav-toggle:checked ~ .nav {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--light-color);
+            padding: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            gap: 1rem;
+        }
+
+        #nav-toggle:checked ~ .hamburger span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        #nav-toggle:checked ~ .hamburger span:nth-child(2) {
+            opacity: 0;
+        }
+
+        #nav-toggle:checked ~ .hamburger span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { padding: 80px 0; min-height: 50vh; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.2rem; }
+            .section { padding: 60px 0; }
+            .section-title { font-size: 2.5rem; }
+            .nav { display: none; }
+            .hamburger { display: flex; }
+            .steps-grid, .audience-grid, .gallery-grid { grid-template-columns: 1fr; }
+            .audience-grid { gap: 2rem; }
+            .hero video { display: none; } /* Fallback to image bg on mobile for performance */
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">The Artifex</a>
+            <input type="checkbox" id="nav-toggle">
+            <label for="nav-toggle" class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <nav class="nav">
+                <a href="#how-it-works">How It Works</a>
+                <a href="#clients">For Clients</a>
+                <a href="#creators">For Creators</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+                <a href="#waitlist" class="btn btn-primary">Join Waitlist</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <!-- Using a reliable free video from Pexels (download and host if possible, but for demo using direct link) -->
+             <!-- https://www.pexels.com/download/video/33680806/ -->
+            <video autoplay muted loop playsinline src="https://www.pexels.com/download/video/33680806">
+                Your browser does not support the video tag.
+            </video>
+            <div class="container">
+                <h1>Your On-Demand Video Creator.</h1>
+                <p>Instantly book professional videographers and content creators. The Artifex brings your vision to life, right when you need it.</p>
+                <a href="#waitlist" class="btn btn-primary">Join the Waitlist</a>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="section section-light">
+            <div class="container">
+                <h2 class="section-title">Professional Video, Simplified</h2>
+                <div class="steps-grid">
+                    <div class="step">
+                        <i class="fas fa-search step-icon"></i>
+                        <h3>Find Your Creator</h3>
+                        <p>Browse portfolios of vetted professionals or find the nearest available Artifex in real-time.</p>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-video step-icon"></i>
+                        <h3>Craft Your Story</h3>
+                        <p>Your creator arrives to shoot and direct your project. Collaborate on the spot to ensure a perfect result.</p>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-trophy step-icon"></i>
+                        <h3>Receive Your Masterpiece</h3>
+                        <p>Get your professionally edited video delivered swiftly through the app, ready to download and share.</p>
+                    </div>
+                </div>
+                <!-- <div class="demo-video">
+                    <h3>See It in Action</h3>
+                    Another reliable video link
+                    <video controls src="https://videos.pexels.com/video-files/854214/854214-sd_640_360_25fps.mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div> -->
+            </div>
+        </section>
+
+        <section id="clients" class="section">
+            <div class="container audience-grid">
+                <div class="audience-card">
+                    <h2>Bring Your Vision to Life</h2>
+                    <h3>For your brand, your event, or your social media, The Artifex connects you with the creative talent you need, instantly.</h3>
+                    <ul class="features-list">
+                        <li>Vetted Professionals</li>
+                        <li>On-Demand Service</li>
+                        <li>Seamless Process</li>
+                    </ul>
+                    <a href="#waitlist" class="btn btn-primary">Get Early Access</a>
+                </div>
+                <div>
+                     <img src="https://images.unsplash.com/photo-1550291652-6ea9114a47b1?auto=format&fit=crop&q=80&w=600" alt="Sample video production shot 1" loading="lazy" width="500px" height="540px" style="border-radius: 20px; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);">
+                </div>
+            </div>
+        </section>
+
+        <section id="creators" class="section section-light">
+            <div class="container audience-grid">
+                <div>
+                    <!-- <img src="https://images.unsplash.com/photo-1503551723145-2ae5d5c58d24?auto=format&fit=crop&q=80&w=800" alt="Professional videographer shooting a video scene" loading="lazy" style="max-width:100%; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);"> -->
+                   <img src="https://images.unsplash.com/photo-1550291652-6ea9114a47b1?auto=format&fit=crop&q=80&w=600" alt="Sample video production shot 1" loading="lazy" width="500px" height="540px" style="border-radius: 20px; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);">
+                </div>
+                <div class="audience-card">
+                    <h2>Your Craft. Your Control.</h2>
+                    <h3>Join The Artifex and connect with clients across Bengaluru. Turn your creative passion into a thriving, flexible career.</h3>
+                    <ul class="features-list">
+                        <li>Quality Gigs</li>
+                        <li>Manage Your Business</li>
+                        <li>Prompt Payments</li>
+                    </ul>
+                    <a href="#waitlist" class="btn btn-secondary">Join as a Creator</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section">
+            <div class="container">
+                <h2 class="section-title">Our Gallery</h2>
+                <p class="section-subtitle">Explore examples of stunning videos and photos created by our Artifex community.</p>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1550291652-6ea9114a47b1?auto=format&fit=crop&q=80&w=600" alt="Sample video production shot 1" loading="lazy" width="50px" height="50px"></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1550291652-6ea9114a47b1?auto=format&fit=crop&q=80&w=600" alt="Sample video production shot 2" loading="lazy"></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?auto=format&fit=crop&q=80&w=600" alt="Sample video production shot 3" loading="lazy"></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1542744173-05336fcc7ad4?auto=format&fit=crop&q=80&w=600" alt="Sample video production shot 4" loading="lazy"></div>
+                    <!-- <div class="gallery-item"><img src="https://images.unsplash.com/photo-1550291652-6ea9114a47b1?auto=format&fit=crop&q=80&w=600" alt="Sample video production shot 5" loading="lazy"></div> -->
+                </div>
+            </div>
+        </section>
+
+        <section id="waitlist" class="section">
+            <div class="container">
+                <h2 class="section-title">The Future of Content Creation is Near.</h2>
+                <p class="section-subtitle">The Artifex is launching soon in Bengaluru! Sign up for exclusive early access, launch day perks, and community updates.</p>
+                
+                <form class="waitlist-form" action="#">
+                    <div class="user-type-selector">
+                        <input type="radio" id="client" name="user_type" value="client" checked>
+                        <label for="client">I'm a Client</label>
+                        
+                        <input type="radio" id="creator" name="user_type" value="creator">
+                        <label for="creator">I'm a Creator</label>
+                    </div>
+                    <div class="email-group">
+                        <input type="email" placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-primary">Notify Me</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="contact" class="section section-light">
+            <div class="container">
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-subtitle">Have questions? We'd love to hear from you. Reach out to us directly.</p>
+                <div class="contact-info">
+                    <p>For inquiries, please contact us via:</p>
+                    <p><strong>WhatsApp & Call:</strong> <a href="tel:+919533438543">+91 95334 38532</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 The Artifex. All Rights Reserved. Launching soon in Bengaluru!</p>
+        </div>
+    </footer>
+
+</body>
+</html>
